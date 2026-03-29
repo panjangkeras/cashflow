@@ -1,5 +1,6 @@
 import express from 'express';
 import { webhookRouter } from './modules/webhook/webhook.route.js';
+import { qrRouter } from './modules/whatsapp/qr.route.js';
 
 export function createApp() {
   const app = express();
@@ -11,6 +12,7 @@ export function createApp() {
   });
 
   app.use('/webhook', webhookRouter);
+  app.use('/', qrRouter);
 
   return app;
 }

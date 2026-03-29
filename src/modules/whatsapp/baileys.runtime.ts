@@ -3,6 +3,7 @@ import qrcode from 'qrcode-terminal';
 import { Boom } from '@hapi/boom';
 import { processIncomingWhatsappMessage } from '../webhook/webhook.service.js';
 import { normalizeBaileysMessage } from './baileys.normalize.js';
+import { setConnectionState, setLatestQr } from './qr-state.js';
 
 export async function startBaileysBot(sessionPath = './sessions') {
   const { state, saveCreds } = await useMultiFileAuthState(sessionPath);
@@ -18,15 +19,20 @@ export async function startBaileysBot(sessionPath = './sessions') {
 
   sock.ev.on('connection.update', ({ connection, lastDisconnect, qr }) => {
     if (qr) {
+      setLatestQr(qr);
+      setConnectionState('pairing');
       console.log('\nScan QR ini dengan nomor bot WhatsApp kamu:\n');
       qrcode.generate(qr, { small: true });
     }
 
     if (connection === 'open') {
+      setConnectionState('open');
+      setLatestQr(null);
       console.log('WhatsApp bot connected.');
     }
 
     if (connection === 'close') {
+      setConnectionState('closed');
       const statusCode = (lastDisconnect?.error as Boom | undefined)?.output?.statusCode;
       const shouldReconnect = statusCode !== DisconnectReason.loggedOut;
       console.log(`WhatsApp connection closed. Reconnect: ${shouldReconnect}`);

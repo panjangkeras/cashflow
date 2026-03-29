@@ -3,17 +3,14 @@
 ## 1. Architecture Summary
 
 ### Bot number
-The WhatsApp bot runs on a dedicated third number:
-- Bot number: `6285239850526`
+The WhatsApp bot runs on a dedicated third number.
 
 This number is used only for pairing/gateway connection and does **not** belong in `household_members`.
+Do not hardcode the real bot number in the repo.
 
 ### Authorized household users
-These are the users allowed to interact with the bot:
-- Owner: `628969391238`
-- Spouse: `6287727539388`
-
-These numbers are stored in the database as `household_members`.
+The users allowed to interact with the bot are stored in the database as `household_members`.
+Do not hardcode real household numbers in the repo.
 
 ## 2. Local development flow
 
@@ -62,7 +59,7 @@ Expected body:
 
 ```json
 {
-  "phoneNumber": "628969391238",
+  "phoneNumber": "628xxxxxxxxxx",
   "text": "keluar 25000 makan siang",
   "messageId": "optional-message-id"
 }

@@ -9,11 +9,12 @@ The current prototype direction is:
 - internal household usage
 
 ## Bot number
-- `6285239850526`
+- stored in live runtime/session
+- do not hardcode the real bot number in the repo
 
 ## Authorized users
-- owner: `628969391238`
-- spouse: `6287727539388`
+- stored in Supabase
+- do not hardcode real household numbers in the repo
 
 ## Operational assumptions
 - the bot number may need re-pairing
@@ -25,7 +26,7 @@ The application should use a small integration adapter layer that converts provi
 
 ```json
 {
-  "phoneNumber": "628969391238",
+  "phoneNumber": "628xxxxxxxxxx",
   "text": "keluar 25000 makan siang",
   "messageId": "optional-id"
 }

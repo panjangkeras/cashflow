@@ -3,14 +3,15 @@
 ## Core actors
 
 ### 1. Bot number
-- Dedicated WhatsApp number: `6285239850526`
+- Dedicated WhatsApp number in live runtime
 - Purpose: receive messages, stay paired with the gateway, send replies
 - Not stored as a household user
+- Do not hardcode the real number in the repo
 
 ### 2. Household users
-- Owner: `628969391238`
-- Spouse/member: `6287727539388`
-- These numbers are validated against `household_members`
+- Stored in Supabase as `household_members`
+- Validated against the database at runtime
+- Do not hardcode real household numbers in the repo
 
 ## Message flow
 

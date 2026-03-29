@@ -47,12 +47,10 @@ npm run dev
 ```
 
 ### 6. Scan QR
-Once the WhatsApp layer is connected, pair the dedicated bot number:
-- bot number: `6285239850526`
+Once the WhatsApp layer is connected, pair the dedicated bot number used in your live setup.
 
 ### 7. Test from authorized numbers
-- owner: `628969391238`
-- spouse: `6287727539388`
+Use the real household numbers that are already stored in Supabase.
 
 ## Suggested first tests
 - `keluar 25000 makan siang`

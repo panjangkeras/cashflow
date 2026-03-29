@@ -1,5 +1,6 @@
 -- 002_seed_example.sql
 -- Example seed data. Replace names and phone numbers before production use.
+-- Do not commit real household numbers to the repo.
 
 with new_household as (
   insert into households (name)
@@ -7,12 +8,12 @@ with new_household as (
   returning id
 ), owner_member as (
   insert into household_members (household_id, name, phone_number, role)
-  select id, 'Owner', '628969391238', 'owner'
+  select id, 'Owner', '6281111111111', 'owner'
   from new_household
   returning household_id
 ), spouse_member as (
   insert into household_members (household_id, name, phone_number, role)
-  select household_id, 'Istri', '6287727539388', 'member'
+  select household_id, 'Istri', '6282222222222', 'member'
   from owner_member
 ), inserted_categories as (
   insert into categories (household_id, name, type, keywords, is_default)

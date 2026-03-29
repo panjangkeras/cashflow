@@ -5,16 +5,15 @@ Pairing-based WhatsApp cashflow bot for a household using Supabase as the backen
 ## Current architecture
 
 ### Dedicated bot number
-- `6285239850526`
+- Stored in live runtime/session only
 
 This number is used only for pairing/gateway connection.
 It is **not** stored as a household member.
 
 ### Authorized household users
-- Owner: `628969391238`
-- Spouse/member: `6287727539388`
+- Stored in Supabase
 
-These numbers are stored in the database as `household_members`.
+Authorized user numbers are stored in the database as `household_members`, not hardcoded in the repo.
 
 ## Current status
 
