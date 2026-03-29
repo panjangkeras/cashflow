@@ -1,0 +1,12 @@
+-- 003_supabase_notes.sql
+-- Optional notes for Supabase setup.
+-- Apply 001_init.sql and 002_seed_example.sql first.
+-- Then verify seed rows and set service-role usage only on the backend.
+
+-- Suggested verification queries:
+-- select * from households;
+-- select * from household_members;
+-- select * from categories order by type, name;
+-- select * from bot_settings;
+-- select * from transactions order by created_at desc;
+-- select * from message_logs order by created_at desc;
